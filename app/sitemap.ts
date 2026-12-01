@@ -5,10 +5,8 @@ import { ROUTES } from "@/lib/site-routes";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = getPublicSiteUrl().replace(/\/$/, "");
-  const now = new Date();
-
   const urls: MetadataRoute.Sitemap = [
-    { url: `${base}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
+    { url: `${base}/`, changeFrequency: "weekly", priority: 1 },
   ];
 
   for (const path of Object.values(ROUTES)) {
@@ -21,7 +19,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
           : 0.8;
     urls.push({
       url: `${base}${path}`,
-      lastModified: now,
       changeFrequency: path === ROUTES.reviews ? "weekly" : "monthly",
       priority,
     });
@@ -30,7 +27,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const slug of getAllCommunitySlugs()) {
     urls.push({
       url: `${base}${communityPath(slug)}`,
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.9,
     });
